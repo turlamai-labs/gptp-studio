@@ -9,7 +9,8 @@
 ;; Run: racket tests/fixtures/make-ptp-sample.rkt  (then review the bytes
 ;; with the `parse` command before committing).
 
-(require racket/format
+(require racket/file
+         racket/format
          racket/path
          "../../racket/capture/pcap-io.rkt"
          "../../racket/proto/encode.rkt")

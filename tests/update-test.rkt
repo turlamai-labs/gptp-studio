@@ -177,8 +177,27 @@
 (check-equal? (hash-ref info 'version) "9.9.9")
 (check-equal? (hash-ref info 'url) releases-page-url)
 (check-equal? releases-page-url "https://github.com/turlamai/gptp-studio/releases/latest")
-(check-equal? update-manifest-url
+(check-equal? (update-manifest-url)
+              "https://dl.jrtx.site/turlamai/gptp-studio/releases/latest/download/update-manifest.json")
+(check-equal? (github-update-manifest-url)
               "https://github.com/turlamai/gptp-studio/releases/latest/download/update-manifest.json")
+
+;; ---- download edge ------------------------------------------------------------------
+;; The manifest is read from the edge and the artifact from the same host;
+;; the signed size and SHA-256 are untouched by the rewrite.
+
+(check-equal? (artifact-url-on
+               edge-release-base
+               "https://github.com/turlamai/gptp-studio/releases/download/v9.9.9/gptp-studio-9.9.9-linux-amd64.deb")
+              "https://dl.jrtx.site/turlamai/gptp-studio/releases/download/v9.9.9/gptp-studio-9.9.9-linux-amd64.deb")
+(check-equal? (artifact-url-on
+               github-release-base
+               "https://github.com/turlamai/gptp-studio/releases/download/v9.9.9/gptp-studio-9.9.9-linux-amd64.deb")
+              "https://github.com/turlamai/gptp-studio/releases/download/v9.9.9/gptp-studio-9.9.9-linux-amd64.deb")
+(check-equal? (artifact-url-on
+               edge-release-base "https://example.com/other/gptp-studio.deb")
+              "https://example.com/other/gptp-studio.deb")
+(check-false (candidate-on-base #f edge-release-base))
 
 ;; ---- staged-name asset derivation -------------------------------------------------
 ;; The staged name derives from the feed entry's URL basename — the release

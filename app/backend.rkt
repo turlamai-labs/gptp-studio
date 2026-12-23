@@ -1116,7 +1116,7 @@
           (log-error "update check failed: ~a" (exn-message e))
           (UpdateCheck "error" (optional-string (exn-message e))
                        app-version (void) (void)))])
-    (define candidate (check-for-update update-manifest-url))
+    (define candidate (check-for-release-update))
     (cond
       [candidate
        (set-box! update-manifest-box candidate)

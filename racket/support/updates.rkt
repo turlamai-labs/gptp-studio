@@ -48,6 +48,11 @@
          ed25519-spki-prefix
          releases-page-url
          update-manifest-url
+         github-update-manifest-url
+         github-release-base
+         edge-release-base
+         artifact-url-on
+         candidate-on-base
          embedded-public-key
          update-current-version
          make-updater-config
@@ -57,6 +62,7 @@
          pick-artifact
          updates-window-open?
          check-for-update
+         check-for-release-update
          update-info
          update-info-box
          update-manifest-box
@@ -180,14 +186,46 @@
 
 ;; The signed feed is a release asset: each release attaches the freshly
 ;; signed update-manifest.json and this alias resolves to the latest one.
-;; A single constant, so a future relocation stays a one-edit change.
 ;; History: releases through 0.4.0 fetched an update-stable.json committed
 ;; to the repo's main branch; the release-asset migration retires that
 ;; location — pre-switch installs silently lose the automatic check and
 ;; need a one-off manual update (the same retirement the unsigned
 ;; latest.json scheme made before this).
-(define update-manifest-url
-  "https://github.com/turlamai/gptp-studio/releases/latest/download/update-manifest.json")
+;;
+;; dl.jrtx.site is a Cloudflare worker in front of the GitHub release: the
+;; same signed manifest and the same artifacts, served from a node that is
+;; reachable from mainland China. The edge is tried first and GitHub remains
+;; the fallback; nothing about trust changes, because the manifest signature
+;; and the artifact SHA-256 are verified whichever host delivered the bytes.
+(define github-release-base "https://github.com/turlamai/gptp-studio/releases")
+(define edge-release-base "https://dl.jrtx.site/turlamai/gptp-studio/releases")
+
+(define (update-manifest-url)
+  (string-append edge-release-base "/latest/download/update-manifest.json"))
+
+(define (github-update-manifest-url)
+  (string-append github-release-base "/latest/download/update-manifest.json"))
+
+;; The artifact URL named by the signed manifest, served by BASE when it is
+;; a release asset of this repository. Any other URL is kept as it is, so
+;; the feed is never rewritten for a host it does not name.
+(define (artifact-url-on base url)
+  (define prefix (string-append github-release-base "/download/"))
+  (if (and base
+           (string? url)
+           (string-prefix? url prefix))
+      (string-append base "/download/" (substring url (string-length prefix)))
+      url))
+
+;; The same candidate with its artifact fetched from the host that served
+;; the manifest. Size and SHA-256 still come from the signed manifest.
+(define (candidate-on-base candidate base)
+  (and candidate
+       (let ([artifact (update-candidate-artifact candidate)])
+         (update-candidate
+          (update-candidate-manifest candidate)
+          (struct-copy update-artifact artifact
+                       [url (artifact-url-on base (update-artifact-url artifact))])))))
 
 ;; ---- install shape -------------------------------------------------------------
 
@@ -293,6 +331,20 @@
   (and candidate
        (let ([artifact (pick-artifact manifest)])
          (and artifact (update-candidate manifest artifact)))))
+
+;; The production check: the edge first, GitHub when the edge cannot be
+;; reached or answers something that does not verify. Answers the candidate
+;; with its artifact on the host that served the manifest, or #f.
+(define (check-for-release-update
+          #:current-version [current (update-current-version)])
+  (define (check url)
+    (check-for-update url #:current-version current))
+  (define fetched
+    (with-handlers ([exn:fail?
+                     (lambda (_)
+                       (cons (check (github-update-manifest-url)) github-release-base))])
+      (cons (check (update-manifest-url)) edge-release-base)))
+  (candidate-on-base (car fetched) (cdr fetched)))
 
 ;; UI-facing summary for the header pill. The rivet manifest schema carries
 ;; no free-form notes — the release page (which the pill links to) carries

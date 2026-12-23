@@ -152,6 +152,19 @@ raco rivet dev            # 运行应用；构建出的二进制同样支持 --d
 
 真机调试建议固定流程：先跑 `gptp-studio --doctor`，处理结构性 FAIL，再在 GUI 对目标接口执行 Preflight，最后才启动真实 GM/Slave。详见 [docs/support-doctor.md](docs/support-doctor.md) 与 [docs/hardware-qualification.md](docs/hardware-qualification.md)。
 
+## 命令行（不开桌面窗口）
+
+同一套引擎也可以通过 `racket cli/main.rkt` 一次性调用。每条命令输出一个按键排序的 JSON 对象，先看 `ok`。退出码：0 成功 · 1 失败 · 2 用法错误 · 3 本机不支持。
+
+```bash
+racket cli/main.rkt capture --interface eth0 --seconds 10 --output gptp.pcap  # 把 PTP 帧抓到 pcap 文件（需要 libpcap 和接口权限）
+racket cli/main.rkt parse gptp.pcap          # 帧数、各类消息计数、域、时间戳精度
+racket cli/main.rkt report gptp.pcap         # 仅基于抓包文件的工程报告 JSON
+racket cli/main.rkt operations               # agent 操作表
+```
+
+输出里不出现以太网 MAC；时钟身份保留，与桌面工程报告一致。完整操作表见 [docs/AGENT-OPERATIONS.md](docs/AGENT-OPERATIONS.md)。
+
 ### 更新检查
 
 Linux 更新渠道使用 Ed25519 签名的发布资产清单（`update-manifest.json`，

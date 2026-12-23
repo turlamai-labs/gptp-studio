@@ -158,6 +158,19 @@ raco rivet dev            # run the app; the built binary also answers --doctor
 
 For real hardware work, start with `gptp-studio --doctor`, fix structural FAIL items, then use GUI Preflight on the exact interface before starting GM/Slave. See [docs/support-doctor.md](docs/support-doctor.md) and [docs/hardware-qualification.md](docs/hardware-qualification.md).
 
+## Command line (no desktop window)
+
+The same engine answers one-shot commands through `racket cli/main.rkt`. Every command prints one JSON object with sorted keys; check `ok` first. Exit codes: 0 success · 1 failure · 2 usage error · 3 not supported on this host.
+
+```bash
+racket cli/main.rkt capture --interface eth0 --seconds 10 --output gptp.pcap  # PTP frames to a pcap file (needs libpcap + interface permission)
+racket cli/main.rkt parse gptp.pcap          # frame count, per-message counts, domains, timestamp precision
+racket cli/main.rkt report gptp.pcap         # capture-only engineering report JSON
+racket cli/main.rkt operations               # the agent operation table
+```
+
+Ethernet MAC addresses never appear in the output; clock identities are kept, as in the desktop engineering report. The full table is in [docs/AGENT-OPERATIONS.md](docs/AGENT-OPERATIONS.md).
+
 ### Update check
 
 The Linux update channel uses an Ed25519-signed manifest attached to every

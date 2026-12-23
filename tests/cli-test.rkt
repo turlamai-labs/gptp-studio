@@ -9,6 +9,7 @@
          rackunit
          racket/file
          racket/list
+         racket/port
          racket/runtime-path
          racket/string
          "../racket/capture/live.rkt"

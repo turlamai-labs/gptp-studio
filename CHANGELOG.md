@@ -18,6 +18,7 @@
 
 ### Added
 
+- **命令行入口（issue #97）**：`racket cli/main.rkt` 提供 `capture`（抓 PTP 帧到 pcap）、`parse`（帧数 / 各类消息计数 / 域 / 时间戳精度）、`report`（仅基于抓包文件的工程报告 JSON）、`operations`（agent 操作表）四个一次性命令，每条输出一个按键排序的 JSON 对象，退出码 0 成功 / 1 失败 / 2 用法错误 / 3 本机不支持。操作表真源 `racket/support/operations.rkt`，`docs/AGENT-OPERATIONS.md` 由它生成，CI 对漂移报错；契约测试 `tests/cli-test.rkt` 用固定夹具 `tests/fixtures/ptp-sample.pcap` 与 `tests/golden/` 锁定输出。不做 MCP 服务，也不开放本地 API。
 - `tests/i18n-host-mirror-test.rkt`：宿主编译期字符串表与共享表逐键
   逐字节一致性守卫（本轮即抓出 `dialog-close` 在共享表缺失的漂移）。
 - `scripts/e2e/e2e-linux.sh` 在验收 home 预置 `settings.json`

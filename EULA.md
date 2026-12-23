@@ -9,10 +9,10 @@
 ## 1. 定义
 
 - **开源软件部分**：仓库中依据 Apache-2.0 提供的 gPTP Studio 代码，以及依据各自开源许可证提供的第三方组件。
-- **官方分发版本**：由 turinglambdaai 发布、签名、打包或明确标识为官方版本的 gPTP Studio 二进制及随附材料。
+- **官方分发版本**：由 TurLamAI（原 TuringLambdaAI）发布、签名、打包或明确标识为官方版本的 gPTP Studio 二进制及随附材料。
 - **Pro entitlement**：用于官方分发版本中启用 Pro 产品体验的许可证文件，以及与购买方案相关的官方更新、迁移与支持权益。
 - **免费版 / 专业版（Pro）**：官方分发版本提供的两级产品体验。该分级不会改变开源软件部分本身的许可证。
-- **我们**：gPTP Studio 项目的官方发布方 turinglambdaai。
+- **我们**：gPTP Studio 项目的官方发布方 TurLamAI（原 TuringLambdaAI）。
 
 ## 2. 开源许可与官方 Pro entitlement
 
@@ -36,7 +36,7 @@
 
 - 不得未经授权复制、出售、出租、转让或公开分发由我们签发的 Pro 许可证文件、私钥或其他授权凭据；
 - 不得伪造、篡改或冒充由我们签发的官方许可证凭据；
-- 未经书面授权，不得自称 gPTP Studio 官方经销商、官方认证实验室或代表 turinglambdaai 提供官方支持；
+- 未经书面授权，不得自称 gPTP Studio 官方经销商、官方认证实验室或代表 TurLamAI（原 TuringLambdaAI）提供官方支持；
 - 对源码的再分发、fork 和衍生版本仍须遵守 Apache-2.0、第三方许可证以及适用的商标/来源标识规则。不得把非官方构建冒充为官方发布版本。
 
 ## 5. 隐私

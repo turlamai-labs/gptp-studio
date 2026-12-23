@@ -60,5 +60,9 @@
 (define out
   (simplify-path
    (build-path (find-system-path 'run-file) 'up 'up 'up "tests" "fixtures" "ptp-sample.pcap")))
-(write-capture-file out frames)
-(printf "wrote ~a (~a frames)~n" out (length frames))
+
+;; Only when run directly; `raco test` must not touch the fixture.
+(module+ main
+  (make-directory* (path-only out))
+  (write-capture-file out frames)
+  (printf "wrote ~a (~a frames)~n" out (length frames)))

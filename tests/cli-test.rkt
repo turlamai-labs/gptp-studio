@@ -37,9 +37,16 @@
 
 ;; `text` is the command's own single-line output; it is written verbatim
 ;; when regenerating goldens and compared as JSON otherwise (the `file`
-;; field carries the path as given, so it is dropped before comparing).
+;; field carries the path as given, so it is dropped before comparing —
+;; read-json may key hashes by symbol or by string depending on version).
+(define (normalize v)
+  (if (hash? v)
+      (for/hasheq ([(k x) (in-hash v)]
+                   #:unless (member k (list 'file "file" 'path "path")))
+        (values k (normalize x)))
+      v))
+
 (define (check-golden name jsexpr text)
-  (define normalize (lambda (v) (if (hash? v) (hash-remove v 'file) v)))
   (define expected-file (build-path golden-dir name))
   (cond
     [update-golden?
@@ -100,7 +107,6 @@
                                                               "--output" (path->string tmp)))
          (check-equal? code exit-ok)
          (define on-disk (with-input-from-file tmp read-json))
-         (define normalize (lambda (v) (if (hash? v) (hash-remove v 'file) v)))
          (check-equal? (normalize (hash-ref on-disk 'source))
                        (normalize (hash-ref (hash-ref h 'report) 'source))))
        (lambda () (delete-file tmp))))

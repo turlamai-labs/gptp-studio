@@ -2,11 +2,10 @@
 
 Generated from `racket/support/operations.rkt` — edit the table, not this file.
 
-Entry: `racket cli/main.rkt <command>`. One-shot only: no MCP server, no local API. Every command prints one JSON object; `ok` is the first field to check. Exit codes: 0 success · 1 failure · 2 usage error · 3 not supported on this host. Ethernet MAC addresses never appear in the output; clock identities are kept, as in the desktop engineering report.
+Entry: `gptp-studio-cli <operation> key=value ...` (the desktop package ships the same CLI; `racket cli/main.rkt` runs it from a checkout). One-shot only: no MCP server, no local API. Output is one JSON object on stdout: the result on success, or `{"error":{"code","message","data"}}` on failure. Exit codes: 0 success · 1 the operation failed · 2 the command line was wrong. `--help` lists the operations; `<operation> --help` shows one operation's typed parameters. Ethernet MAC addresses never appear in the output; clock identities are kept, as in the desktop engineering report.
 
-| Use case | Command | Permission | Inputs | Output | Exit codes |
-|---|---|---|---|---|---|
-| `capture-to-file` | `capture` | bus-capture | --interface <iface> [--seconds N] [--output <file>] (BPF fixed: ether proto 0x88f7, PTP only) | {ok, command, interface, seconds, frames, ptpFrames, path, timestampSource, timestampPrecision} | 0 · 3 libpcap missing on this host · 1 interface cannot be opened (permissions, name) · 2 usage |
-| `parse-capture` | `parse` | read | <file.pcap|file.pcapng> | {ok, command, summary: {file, format, linktype, frames, ptpFrames, firstTs, lastTs, timestampPrecisions, messageCounts, domains}} | 0 · 1 file missing, unreadable or not pcap/pcapng · 2 usage |
-| `engineering-report` | `report` | read | <file.pcap|file.pcapng> [--output <file.json>] | {ok, command, report: {schema_version, app, privacy, accuracy_claim, source, packet_observations, synchronization}} | 0 · 1 file unusable · 2 usage |
-| `operation-table` | `operations` | read | none | the table itself as JSON | 0 |
+| Operation | Description | Permission | Parameters | Error codes |
+|---|---|---|---|---|
+| `capture` | Capture PTP frames from a network interface into a pcap file (BPF fixed: ether proto 0x88f7, PTP only; needs libpcap and interface permission) | `sensitive` | `interface`: String, `seconds`: Float64?, `output`: String? | `invalid-seconds` · `capture-unsupported` · `capture-open-failed` · `capture-failed` |
+| `parse` | Summarize a pcap or pcapng file: frame count, per-message counts, domains, timestamp precision | `read` | `file`: String | `capture-file-unusable` |
+| `report` | Build the capture-only engineering report; optionally also write it to a JSON file | `write` | `file`: String, `output`: String? | `capture-file-unusable` |

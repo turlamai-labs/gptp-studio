@@ -160,13 +160,12 @@ For real hardware work, start with `gptp-studio --doctor`, fix structural FAIL i
 
 ## Command line (no desktop window)
 
-The same engine answers one-shot commands through `racket cli/main.rkt`. Every command prints one JSON object with sorted keys; check `ok` first. Exit codes: 0 success · 1 failure · 2 usage error · 3 not supported on this host.
+The same engine answers one-shot calls through `gptp-studio-cli`, shipped with every package (from a checkout: `racket cli/main.rkt`). Each call prints one JSON object: the operation's result, or `{"error":{"code","message","data"}}`. Exit codes: 0 success · 1 the operation failed · 2 the command line was wrong. Arguments are written as `key=value` or `--key value`; `--help` lists the operations and `<operation> --help` shows its parameters (see [docs/AGENT-OPERATIONS.md](docs/AGENT-OPERATIONS.md)).
 
 ```bash
-racket cli/main.rkt capture --interface eth0 --seconds 10 --output gptp.pcap  # PTP frames to a pcap file (needs libpcap + interface permission)
-racket cli/main.rkt parse gptp.pcap          # frame count, per-message counts, domains, timestamp precision
-racket cli/main.rkt report gptp.pcap         # capture-only engineering report JSON
-racket cli/main.rkt operations               # the agent operation table
+gptp-studio-cli capture --interface eth0 --seconds 10 --output gptp.pcap  # PTP frames to a pcap file (needs libpcap + interface permission)
+gptp-studio-cli parse --file gptp.pcap          # frame count, per-message counts, domains, timestamp precision
+gptp-studio-cli report --file gptp.pcap        # capture-only engineering report JSON
 ```
 
 Ethernet MAC addresses never appear in the output; clock identities are kept, as in the desktop engineering report. The full table is in [docs/AGENT-OPERATIONS.md](docs/AGENT-OPERATIONS.md).

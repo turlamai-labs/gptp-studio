@@ -15,9 +15,10 @@
 
 ## Agent 入口（不开桌面窗口）
 
-- 入口 `racket cli/main.rkt <command>`，四个一次性命令：`capture`（抓 PTP 帧到 pcap，需 libpcap 与接口权限）、`parse`、`report`、`operations`。操作表真源 `racket/support/operations.rkt`，`docs/AGENT-OPERATIONS.md` 由它生成（`racket racket/support/operations.rkt > docs/AGENT-OPERATIONS.md`），CI 对漂移报错。agent 先读该表，再按表调用；不要为一次性操作新开 MCP 服务或本地 API。
-- 输出契约：每条命令一个按键排序的 JSON 对象，先看 `ok`；退出码 0 成功 / 1 失败 / 2 用法错误 / 3 本机不支持。输出里不出现以太网 MAC；时钟身份保留（与桌面工程报告一致）。`report` 只基于抓包文件，`synchronization` 固定为 null——offset 与路径延迟来自桌面会话的 ptp4l 日志，不要伪造。
-- 改 CLI 先改操作表与 `tests/cli-test.rkt`（固定夹具 `tests/fixtures/ptp-sample.pcap`，golden 在 `tests/golden/`，`GPTP_STUDIO_UPDATE_GOLDEN=1` 重生成），再改 `racket/support/cli.rkt`。
+- 入口：安装包自带的 `gptp-studio-cli`（`rivet.rktd` 的 `cli` 键指向 `racket/support/cli.rkt`），源码目录里等价于 `racket cli/main.rkt`。三个操作：`capture`（抓 PTP 帧到 pcap，需 libpcap 与接口权限）、`parse`、`report`。参数写 `key=value` 或 `--key value`，例如 `parse --file gptp.pcap`；`--help` 列出操作，`<操作> --help` 列出该操作的参数类型。
+- 操作表真源 `racket/support/operations.rkt`（keel 操作表，CLI 由 `keel/cli` 生成，不手写参数解析），`docs/AGENT-OPERATIONS.md` 由它生成（`racket racket/support/operations.rkt > docs/AGENT-OPERATIONS.md`），CI 对漂移报错。agent 先读该表，再按表调用；不要为一次性操作新开 MCP 服务或本地 API。
+- 输出契约：每次调用输出一个 JSON 对象，成功是操作结果，失败是 `{"error":{"code","message","data"}}`；退出码 0 成功 / 1 操作失败 / 2 命令行写错。输出里不出现以太网 MAC；时钟身份保留（与桌面工程报告一致）。`report` 只基于抓包文件，`synchronization` 固定为 null——offset 与路径延迟来自桌面会话的 ptp4l 日志，不要伪造。
+- 改 CLI 只改操作表与 `tests/cli-test.rkt`（固定夹具 `tests/fixtures/ptp-sample.pcap`，golden 在 `tests/golden/`，`GPTP_STUDIO_UPDATE_GOLDEN=1` 重生成）；`racket/support/cli.rkt` 只是把操作表接到 `keel/cli`，不要往里加参数解析。
 
 ## Current owner decision — 2026-11-18 quality-first
 

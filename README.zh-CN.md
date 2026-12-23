@@ -154,13 +154,12 @@ raco rivet dev            # 运行应用；构建出的二进制同样支持 --d
 
 ## 命令行（不开桌面窗口）
 
-同一套引擎也可以通过 `racket cli/main.rkt` 一次性调用。每条命令输出一个按键排序的 JSON 对象，先看 `ok`。退出码：0 成功 · 1 失败 · 2 用法错误 · 3 本机不支持。
+同一套引擎也可以通过安装包自带的 `gptp-studio-cli` 一次性调用（源码目录里等价于 `racket cli/main.rkt`）。每次调用输出一个 JSON 对象：成功是操作结果，失败是 `{"error":{"code","message","data"}}`。退出码：0 成功 · 1 操作失败 · 2 命令行写错。参数写 `key=value` 或 `--key value`；`--help` 列出操作，`<操作> --help` 列出该操作的参数（见 [docs/AGENT-OPERATIONS.md](docs/AGENT-OPERATIONS.md)）。
 
 ```bash
-racket cli/main.rkt capture --interface eth0 --seconds 10 --output gptp.pcap  # 把 PTP 帧抓到 pcap 文件（需要 libpcap 和接口权限）
-racket cli/main.rkt parse gptp.pcap          # 帧数、各类消息计数、域、时间戳精度
-racket cli/main.rkt report gptp.pcap         # 仅基于抓包文件的工程报告 JSON
-racket cli/main.rkt operations               # agent 操作表
+gptp-studio-cli capture --interface eth0 --seconds 10 --output gptp.pcap  # 把 PTP 帧抓到 pcap 文件（需要 libpcap 和接口权限）
+gptp-studio-cli parse --file gptp.pcap          # 帧数、各类消息计数、域、时间戳精度
+gptp-studio-cli report --file gptp.pcap        # 仅基于抓包文件的工程报告 JSON
 ```
 
 输出里不出现以太网 MAC；时钟身份保留，与桌面工程报告一致。完整操作表见 [docs/AGENT-OPERATIONS.md](docs/AGENT-OPERATIONS.md)。

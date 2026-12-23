@@ -2,6 +2,10 @@
 
 ## Unreleased（未发布）
 
+### Changed
+
+- **命令行改为操作表 + `keel/cli`，并随安装包交付**：`capture`、`parse`、`report` 不再手写参数解析，统一由 `racket/support/operations.rkt` 的 keel 操作表生成（`docs/AGENT-OPERATIONS.md` 仍由它生成）。安装包自带 `gptp-studio-cli`（`rivet.rktd` 的 `cli` 键），源码目录里仍是 `racket cli/main.rkt`。参数写 `key=value` 或 `--key value`（原来的位置参数 `parse gptp.pcap` 改为 `parse --file gptp.pcap`）；每次调用输出一个 JSON 对象（成功是结果，失败是 `{"error":{...}}`，不再有 `ok` 包装）；退出码 0 成功 / 1 操作失败 / 2 命令行写错，原退出码 3（本机不支持）并入 1，用 `error.code = "capture-unsupported"` 区分。版本号在编译期读入，打包后的 CLI 不再依赖源码目录。 The command line now runs on the keel operation table through `keel/cli` and ships as `gptp-studio-cli`; positional file arguments became `--file`, the `ok` wrapper is gone, and exit code 3 folded into exit code 1 with `error.code = "capture-unsupported"`.
+
 ### Fixed
 
 - Native Linux acceptance now requests normal window close and requires bounded exit 0, instead of ignoring signal-cleanup failures. 原生Linux验收不再忽略清理时的异常退出，要求窗口正常关闭并记录限时退出证据。

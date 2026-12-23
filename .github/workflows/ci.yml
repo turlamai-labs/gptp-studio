@@ -98,6 +98,10 @@ jobs:
       - name: Install Rivet (released package)
         run: raco pkg install --auto --no-docs --ignore-checksums 'https://github.com/turlamai/rivet.git#0db8b76396f70dde6d0a9c7935a0bd91d8c066f3'
 
+      # The command line is the operation table through keel/cli.
+      - name: Install Keel (released package)
+        run: raco pkg install --auto --no-docs --skip-installed 'https://github.com/turlamai/keel.git#KEEL_PIN'
+
       - name: Backend tests
         run: raco test tests/*.rkt
 
@@ -105,7 +109,7 @@ jobs:
       - name: Agent operation table has no documentation drift
         run: |
           racket racket/support/operations.rkt | diff -u docs/AGENT-OPERATIONS.md -
-          racket cli/main.rkt parse tests/fixtures/ptp-sample.pcap > /dev/null
+          racket cli/main.rkt parse --file tests/fixtures/ptp-sample.pcap > /dev/null
 
       - name: Build the GTK4 host against the platform library
         run: raco rivet build

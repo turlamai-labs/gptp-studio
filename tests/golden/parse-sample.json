@@ -1,2 +1,2 @@
-{"command":"parse","ok":true,"summary":{"domains":[0],"file":"C:\\Users\\ren.ji\\AppData\\Local\\Temp\\gptp-studio\\gptp-studio-cli\\tests\\.\\fixtures\\ptp-sample.pcap","firstTs":1000.0,"format":"pcap-le","frames":6,"lastTs":1000.625,"linktype":1,"messageCounts":{"Announce":1,"Follow_Up":1,"PDelay_Req":1,"Sync":2},"ptpFrames":5,"timestampPrecisions":["micro"]}}
+{"summary":{"domains":[0],"file":"C:\\Users\\ren.ji\\AppData\\Local\\Temp\\gptp-studio-cli-ship\\tests\\.\\fixtures\\ptp-sample.pcap","firstTs":1000.0,"format":"pcap-le","frames":6,"lastTs":1000.625,"linktype":1,"messageCounts":{"Announce":1,"Follow_Up":1,"PDelay_Req":1,"Sync":2},"ptpFrames":5,"timestampPrecisions":["micro"]}}
 

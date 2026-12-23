@@ -101,6 +101,12 @@ jobs:
       - name: Backend tests
         run: raco test tests/*.rkt
 
+      # docs/AGENT-OPERATIONS.md is generated from the operation table.
+      - name: Agent operation table has no documentation drift
+        run: |
+          racket racket/support/operations.rkt | diff -u docs/AGENT-OPERATIONS.md -
+          racket cli/main.rkt parse tests/fixtures/ptp-sample.pcap > /dev/null
+
       - name: Build the GTK4 host against the platform library
         run: raco rivet build
 

@@ -13,6 +13,12 @@
 - 行为边界与跨平台一致性以 `design/DESIGN.md` 的不变式与平台差异节为准。
 - 改界面先改原型再改实现（tlai-product）；动共享层（design/、shared/）先 issue 声明，同 commit 落契约。
 
+## Agent 入口（不开桌面窗口）
+
+- 入口 `racket cli/main.rkt <command>`，四个一次性命令：`capture`（抓 PTP 帧到 pcap，需 libpcap 与接口权限）、`parse`、`report`、`operations`。操作表真源 `racket/support/operations.rkt`，`docs/AGENT-OPERATIONS.md` 由它生成（`racket racket/support/operations.rkt > docs/AGENT-OPERATIONS.md`），CI 对漂移报错。agent 先读该表，再按表调用；不要为一次性操作新开 MCP 服务或本地 API。
+- 输出契约：每条命令一个按键排序的 JSON 对象，先看 `ok`；退出码 0 成功 / 1 失败 / 2 用法错误 / 3 本机不支持。输出里不出现以太网 MAC；时钟身份保留（与桌面工程报告一致）。`report` 只基于抓包文件，`synchronization` 固定为 null——offset 与路径延迟来自桌面会话的 ptp4l 日志，不要伪造。
+- 改 CLI 先改操作表与 `tests/cli-test.rkt`（固定夹具 `tests/fixtures/ptp-sample.pcap`，golden 在 `tests/golden/`，`GPTP_STUDIO_UPDATE_GOLDEN=1` 重生成），再改 `racket/support/cli.rkt`。
+
 ## Current owner decision — 2026-11-18 quality-first
 
 This is a **non-commercial development product**. The previous 2026-10 authorization, pricing, trial, Pro and Permit/Commerce rollout decisions are canceled. Do not implement or restore checkout, activation, subscription, paid feature gates, trial expiry or update-entitlement windows. Keep source licenses, release-signature verification, privacy protections and tested data migration intact. Focus only on real product functionality, native platform parity, recovery, clear bilingual READMEs and honest website status. Read the [current family policy](https://github.com/turlamai/turlamai.github.io/blob/master/PORTFOLIO.md) before every development slice.

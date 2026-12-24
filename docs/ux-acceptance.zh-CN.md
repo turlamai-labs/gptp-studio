@@ -4,7 +4,7 @@
 
 版本：2026-10-23。本文件补充既有[产品验收指南](../ACCEPTANCE.md)和可执行的
 [`rivet-acceptance.rktd`](../rivet-acceptance.rktd)，不另造发布门禁。以下各项都需新证据，
-清单发布不表示通过。实施沿 [#40](https://github.com/turlamai/gptp-studio/issues/40)。
+清单发布不表示通过。实施沿 [#40](https://github.com/turlamai-labs/gptp-studio/issues/40)。
 
 ## 当前界面与职责
 

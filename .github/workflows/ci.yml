@@ -55,7 +55,7 @@ jobs:
       # static libracketcs plus boot layout the embedder needs, so the
       # runner uses Rivet's checksum-pinned embeddable runtime build.
       - name: Set up embeddable Racket CS
-        uses: turlamai/rivet/.github/actions/setup-embed-racket@v0.17.0
+        uses: turlamai-labs/rivet/.github/actions/setup-embed-racket@v0.17.0
 
       - name: Install engine and host build dependencies
         run: |
@@ -87,7 +87,7 @@ jobs:
           raco test tests/standalone-series-test.rkt
 
       - name: Install Glaze for replacement host
-        run: raco pkg install --auto --no-docs --skip-installed 'https://github.com/turlamai/glaze.git#680ba4dd8ebe453c6852c7138505b747659f0146'
+        run: raco pkg install --auto --no-docs --skip-installed 'https://github.com/turlamai-labs/glaze.git#680ba4dd8ebe453c6852c7138505b747659f0146'
 
       - name: Compile replacement Glaze host
         run: raco make host/main.rkt
@@ -96,7 +96,7 @@ jobs:
         run: raco test tests/glaze-http-test.rkt
 
       - name: Install Rivet (released package)
-        run: raco pkg install --auto --no-docs --ignore-checksums 'https://github.com/turlamai/rivet.git#0db8b76396f70dde6d0a9c7935a0bd91d8c066f3'
+        run: raco pkg install --auto --no-docs --ignore-checksums 'https://github.com/turlamai-labs/rivet.git#0db8b76396f70dde6d0a9c7935a0bd91d8c066f3'
 
       - name: Backend tests
         run: raco test tests/*.rkt

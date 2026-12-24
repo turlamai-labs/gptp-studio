@@ -69,7 +69,7 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: Set up embeddable Racket CS
-        uses: turlamai/rivet/.github/actions/setup-embed-racket@v0.17.0
+        uses: turlamai-labs/rivet/.github/actions/setup-embed-racket@v0.17.0
 
       - name: Install engine, host build, and packaging dependencies
         run: |
@@ -92,7 +92,7 @@ jobs:
             file
 
       - name: Install Rivet (pinned release package)
-        run: raco pkg install --auto --no-docs --ignore-checksums "https://github.com/turlamai/rivet.git#${{ env.RIVET_PIN }}"
+        run: raco pkg install --auto --no-docs --ignore-checksums "https://github.com/turlamai-labs/rivet.git#${{ env.RIVET_PIN }}"
 
 
       # --development matches the family precedent of running the full
@@ -194,9 +194,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Set up embeddable Racket CS
-        uses: turlamai/rivet/.github/actions/setup-embed-racket@v0.17.0
+        uses: turlamai-labs/rivet/.github/actions/setup-embed-racket@v0.17.0
       - name: Install Rivet (pinned release package)
-        run: raco pkg install --auto --no-docs --ignore-checksums "https://github.com/turlamai/rivet.git#${{ env.RIVET_PIN }}"
+        run: raco pkg install --auto --no-docs --ignore-checksums "https://github.com/turlamai-labs/rivet.git#${{ env.RIVET_PIN }}"
 
       - name: Download all artifacts
         uses: actions/download-artifact@v4

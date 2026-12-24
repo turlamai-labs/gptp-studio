@@ -182,7 +182,7 @@
 ;; ---- feed location -------------------------------------------------------------
 
 (define releases-page-url
-  "https://github.com/turlamai/gptp-studio/releases/latest")
+  "https://github.com/turlamai-labs/gptp-studio/releases/latest")
 
 ;; The signed feed is a release asset: each release attaches the freshly
 ;; signed update-manifest.json and this alias resolves to the latest one.
@@ -197,8 +197,8 @@
 ;; reachable from mainland China. The edge is tried first and GitHub remains
 ;; the fallback; nothing about trust changes, because the manifest signature
 ;; and the artifact SHA-256 are verified whichever host delivered the bytes.
-(define github-release-base "https://github.com/turlamai/gptp-studio/releases")
-(define edge-release-base "https://dl.jrtx.site/turlamai/gptp-studio/releases")
+(define github-release-base "https://github.com/turlamai-labs/gptp-studio/releases")
+(define edge-release-base "https://dl.jrtx.site/turlamai-labs/gptp-studio/releases")
 
 (define (update-manifest-url)
   (string-append edge-release-base "/latest/download/update-manifest.json"))

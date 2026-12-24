@@ -100,7 +100,7 @@ jobs:
 
       # The command line is the operation table through keel/cli.
       - name: Install Keel (released package)
-        run: raco pkg install --auto --no-docs --skip-installed 'https://github.com/turlamai/keel.git#KEEL_PIN'
+        run: raco pkg install --auto --no-docs --skip-installed 'https://github.com/turlamai/keel.git#09c6f93aead2'
 
       - name: Backend tests
         run: raco test tests/*.rkt

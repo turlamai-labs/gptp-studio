@@ -6,7 +6,7 @@ replace the license terms that apply to each component.
 
 ## Glaze
 
-Project: `turlamai/glaze`
+Project: `turlamai-labs/glaze`
 
 License: MIT
 

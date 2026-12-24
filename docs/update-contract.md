@@ -75,7 +75,7 @@ shapes only). There is no Windows/macOS channel.
 - Location: every release attaches the freshly signed manifest as
   `update-manifest.json`; clients fetch it through the
   `releases/latest/download` alias
-  (`https://github.com/turlamai/gptp-studio/releases/latest/download/update-manifest.json`),
+  (`https://github.com/turlamai-labs/gptp-studio/releases/latest/download/update-manifest.json`),
   which resolves to the newest release's copy. The Release workflow signs
   it **before** the assets are attached — a missing or self-verifying-failed
   feed fails the release with no assets published.
@@ -106,7 +106,7 @@ shapes only). There is no Windows/macOS channel.
 ```json
 {
   "platform": "linux", "architecture": "x64",
-  "url": "https://github.com/turlamai/gptp-studio/releases/download/v0.2.0/gptp-studio-0.2.0-linux-amd64.deb",
+  "url": "https://github.com/turlamai-labs/gptp-studio/releases/download/v0.2.0/gptp-studio-0.2.0-linux-amd64.deb",
   "sha256": "<lowercase hex>", "size": 12345678, "installer": "deb", "arguments": []
 }
 ```

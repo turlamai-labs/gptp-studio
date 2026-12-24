@@ -6,7 +6,7 @@ Revision: 2026-10-23. This is the interaction supplement to the existing
 [product acceptance guide](../ACCEPTANCE.md) and executable
 [`rivet-acceptance.rktd`](../rivet-acceptance.rktd), not a second release gate.
 All items below require fresh evidence; publishing this checklist does not
-mark them passed. Follow [issue #40](https://github.com/turlamai/gptp-studio/issues/40).
+mark them passed. Follow [issue #40](https://github.com/turlamai-labs/gptp-studio/issues/40).
 
 ## Actual interface and ownership
 

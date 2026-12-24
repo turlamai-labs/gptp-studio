@@ -1269,8 +1269,8 @@ void on_packet_row_selected(GtkListBox*, GtkListBoxRow* row, gpointer) {
 constexpr long long kUpdateThrottleSeconds = 4 * 60 * 60;
 
 char const* kReleasesUrl =
-    "https://github.com/turlamai/gptp-studio/releases/latest";
-char const* kIssuesUrl = "https://github.com/turlamai/gptp-studio/issues";
+    "https://github.com/turlamai-labs/gptp-studio/releases/latest";
+char const* kIssuesUrl = "https://github.com/turlamai-labs/gptp-studio/issues";
 char const* kWebsiteUrl = "https://gptp-studio.jrtx.site";
 
 std::string update_stamp_path() {

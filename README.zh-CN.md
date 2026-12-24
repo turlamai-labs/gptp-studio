@@ -2,7 +2,7 @@
 
 **面向 Automotive Ethernet 的 Linux 原生 gPTP / IEEE 802.1AS 专业调试工作站。**
 
-[![CI](https://github.com/turlamai/gptp-studio/actions/workflows/ci.yml/badge.svg)](https://github.com/turlamai/gptp-studio/actions/workflows/ci.yml) ![Platform](https://img.shields.io/badge/platform-Linux-blue) ![Ubuntu](https://img.shields.io/badge/Ubuntu-24.04%20LTS-E95420) ![Racket](https://img.shields.io/badge/Racket-9F1D20?logo=racket&logoColor=white) [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+[![CI](https://github.com/turlamai-labs/gptp-studio/actions/workflows/ci.yml/badge.svg)](https://github.com/turlamai-labs/gptp-studio/actions/workflows/ci.yml) ![Platform](https://img.shields.io/badge/platform-Linux-blue) ![Ubuntu](https://img.shields.io/badge/Ubuntu-24.04%20LTS-E95420) ![Racket](https://img.shields.io/badge/Racket-9F1D20?logo=racket&logoColor=white) [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
 [English](README.md) · **中文**
 
@@ -10,7 +10,7 @@ gPTP Studio 现在明确定位为 **Linux-only 产品**。原因不是 UI 能不
 
 针对 AUTOSAR EthTSyn / IEEE 802.1AS 场景，一台 Linux 工作站可以在 **GrandMaster / 从钟 / 被动监听** 三种角色之间切换，实时显示同步收敛、解码线上每一条 gPTP 报文，并把 offset 突跳与对应报文和引擎状态关联起来。
 
-项目使用 [Racket](https://racket-lang.org/) + [Rivet](https://github.com/turlamai/rivet)：原生 GTK4 桌面宿主经类型化 RPC/事件契约驱动内嵌 Racket 后端，真实时间路径交给 Linux 原生 PHC / hardware timestamp / linuxptp。同步收敛曲线由 Rivet 共享的实时图表数据面渲染。
+项目使用 [Racket](https://racket-lang.org/) + [Rivet](https://github.com/turlamai-labs/rivet)：原生 GTK4 桌面宿主经类型化 RPC/事件契约驱动内嵌 Racket 后端，真实时间路径交给 Linux 原生 PHC / hardware timestamp / linuxptp。同步收敛曲线由 Rivet 共享的实时图表数据面渲染。
 
 ## 开始使用
 
@@ -50,7 +50,7 @@ gPTP Studio 现在明确定位为 **Linux-only 产品**。原因不是 UI 能不
 
 ## 安装
 
-从[对应版本的 GitHub Release](https://github.com/turlamai/gptp-studio/releases/latest)
+从[对应版本的 GitHub Release](https://github.com/turlamai-labs/gptp-studio/releases/latest)
 选择与 Linux 架构、安装方式一致的**带版本号附件**。例如 `v0.4.0`
 发布 `gptp-studio-0.4.0-linux-amd64.deb`、
 `gptp-studio-0.4.0-linux-x64.tar.gz` 和
@@ -64,7 +64,7 @@ Release tag、带版本的文件名，并核对该版本提供的校验和。
 ```bash
 TAG=v0.4.0  # 以 Releases 页面上需要安装的版本为准
 VERSION="${TAG#v}"
-curl -fLO "https://github.com/turlamai/gptp-studio/releases/download/$TAG/gptp-studio-$VERSION-linux-amd64.deb"
+curl -fLO "https://github.com/turlamai-labs/gptp-studio/releases/download/$TAG/gptp-studio-$VERSION-linux-amd64.deb"
 sudo apt install "./gptp-studio-$VERSION-linux-amd64.deb"
 /opt/gptp-studio/gptp-studio --doctor
 /opt/gptp-studio/gptp-studio
@@ -80,7 +80,7 @@ deb 安装到 `/opt/gptp-studio` 并带桌面入口；上面的命令分别是�
 ```bash
 TAG=v0.4.0  # 以 Releases 页面上需要安装的版本为准
 VERSION="${TAG#v}"
-curl -fLO "https://github.com/turlamai/gptp-studio/releases/download/$TAG/gptp-studio-$VERSION-linux-x64.tar.gz"
+curl -fLO "https://github.com/turlamai-labs/gptp-studio/releases/download/$TAG/gptp-studio-$VERSION-linux-x64.tar.gz"
 tar -xzf "gptp-studio-$VERSION-linux-x64.tar.gz"
 cd gptp-studio-distributed
 ./gptp-studio --doctor
@@ -89,7 +89,7 @@ cd gptp-studio-distributed
 
 ### RPM 系发行版
 
-从[发布页](https://github.com/turlamai/gptp-studio/releases/latest)
+从[发布页](https://github.com/turlamai-labs/gptp-studio/releases/latest)
 下载 `gptp-studio-<版本>-<build>-linux-x86_64.rpm`（或 `-aarch64.rpm`）
 后安装：
 
@@ -106,7 +106,7 @@ AppImage 自带 GTK4 依赖闭包，比 deb/rpm 能跑在更老的宿主上；GU
 ```bash
 TAG=v0.4.0  # 以 Releases 页面上需要安装的版本为准
 VERSION="${TAG#v}"
-curl -fLO "https://github.com/turlamai/gptp-studio/releases/download/$TAG/gptp-studio-$VERSION-linux-x86_64.AppImage"
+curl -fLO "https://github.com/turlamai-labs/gptp-studio/releases/download/$TAG/gptp-studio-$VERSION-linux-x86_64.AppImage"
 chmod +x "gptp-studio-$VERSION-linux-x86_64.AppImage"
 "./gptp-studio-$VERSION-linux-x86_64.AppImage" --doctor
 "./gptp-studio-$VERSION-linux-x86_64.AppImage"
@@ -121,7 +121,7 @@ Flatpak 包把同一发布载荷装进沙箱桌面（app id `site.jrtx.gptpstudi
 TAG=v0.4.0  # 以 Releases 页面上需要安装的版本为准
 VERSION="${TAG#v}"
 ARCH=amd64  # arm64 机器用 ARCH=arm64
-curl -LO "https://github.com/turlamai/gptp-studio/releases/download/$TAG/gptp-studio-$VERSION-linux-$ARCH.flatpak"
+curl -LO "https://github.com/turlamai-labs/gptp-studio/releases/download/$TAG/gptp-studio-$VERSION-linux-$ARCH.flatpak"
 flatpak install -y "gptp-studio-$VERSION-linux-$ARCH.flatpak"
 flatpak run site.jrtx.gptpstudio --doctor
 ```
@@ -142,8 +142,8 @@ sudo apt install linuxptp libpcap-dev ethtool iproute2 libcap2-bin \
   libgtk-4-dev libglib2.0-dev libsecret-1-dev libncurses-dev zlib1g-dev liblz4-dev \
   rpm desktop-file-utils
 
-raco pkg install --auto --no-docs https://github.com/turlamai/rivet.git
-raco pkg install --auto --no-docs https://github.com/turlamai/permit.git
+raco pkg install --auto --no-docs https://github.com/turlamai-labs/rivet.git
+raco pkg install --auto --no-docs https://github.com/turlamai-labs/permit.git
 raco rivet generate
 raco rivet build          # 构建 GTK4 宿主（产物在 .rivet/build/linux/）
 raco test tests/          # 后端测试套件

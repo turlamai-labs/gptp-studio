@@ -20,6 +20,19 @@ Use [official Releases](https://github.com/turlamai-labs/gptp-studio/releases), 
 2. Review the real-engine setup and hardware qualification before choosing a NIC or enabling capture.
 3. Keep the interface, driver, clock source, tool version and capture settings with every result so another engineer can reproduce it.
 
+## Command line (no desktop window)
+
+The same engine answers one-shot commands through `racket cli/main.rkt` on a source checkout. Every command prints one JSON object with sorted keys; check `ok` first. Exit codes: 0 success · 1 failure · 2 usage error · 3 not supported on this host.
+
+```bash
+racket cli/main.rkt capture --interface eth0 --seconds 10 --output gptp.pcap  # PTP frames to a pcap file (needs libpcap + interface permission)
+racket cli/main.rkt parse gptp.pcap          # frame count, per-message counts, domains, timestamp precision
+racket cli/main.rkt report gptp.pcap         # capture-only engineering report JSON
+racket cli/main.rkt operations               # the agent operation table
+```
+
+Ethernet MAC addresses never appear in the output; clock identities are kept, as in the desktop engineering report. The full table is in [Agent operations](AGENT-OPERATIONS.md).
+
 ## Data, backup and recovery
 
 Preserve original capture/session inputs and exports separately from application binaries. Stop capture before copying active files. Packet captures and diagnostics can disclose MAC/IP addresses, topology and equipment identifiers; use synthetic samples for public reports.

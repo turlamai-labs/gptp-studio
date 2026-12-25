@@ -64,7 +64,7 @@ Release tag、带版本的文件名，并核对该版本提供的校验和。
 ```bash
 TAG=v0.4.0  # 以 Releases 页面上需要安装的版本为准
 VERSION="${TAG#v}"
-curl -fLO "https://github.com/turlamai-labs/gptp-studio/releases/download/$TAG/gptp-studio-$VERSION-linux-amd64.deb"
+curl -fLO "https://dl.jrtx.site/turlamai-labs/gptp-studio/releases/download/$TAG/gptp-studio-$VERSION-linux-amd64.deb"
 sudo apt install "./gptp-studio-$VERSION-linux-amd64.deb"
 /opt/gptp-studio/gptp-studio --doctor
 /opt/gptp-studio/gptp-studio
@@ -80,7 +80,7 @@ deb 安装到 `/opt/gptp-studio` 并带桌面入口；上面的命令分别是�
 ```bash
 TAG=v0.4.0  # 以 Releases 页面上需要安装的版本为准
 VERSION="${TAG#v}"
-curl -fLO "https://github.com/turlamai-labs/gptp-studio/releases/download/$TAG/gptp-studio-$VERSION-linux-x64.tar.gz"
+curl -fLO "https://dl.jrtx.site/turlamai-labs/gptp-studio/releases/download/$TAG/gptp-studio-$VERSION-linux-x64.tar.gz"
 tar -xzf "gptp-studio-$VERSION-linux-x64.tar.gz"
 cd gptp-studio-distributed
 ./gptp-studio --doctor
@@ -106,7 +106,7 @@ AppImage 自带 GTK4 依赖闭包，比 deb/rpm 能跑在更老的宿主上；GU
 ```bash
 TAG=v0.4.0  # 以 Releases 页面上需要安装的版本为准
 VERSION="${TAG#v}"
-curl -fLO "https://github.com/turlamai-labs/gptp-studio/releases/download/$TAG/gptp-studio-$VERSION-linux-x86_64.AppImage"
+curl -fLO "https://dl.jrtx.site/turlamai-labs/gptp-studio/releases/download/$TAG/gptp-studio-$VERSION-linux-x86_64.AppImage"
 chmod +x "gptp-studio-$VERSION-linux-x86_64.AppImage"
 "./gptp-studio-$VERSION-linux-x86_64.AppImage" --doctor
 "./gptp-studio-$VERSION-linux-x86_64.AppImage"
@@ -121,7 +121,7 @@ Flatpak 包把同一发布载荷装进沙箱桌面（app id `site.jrtx.gptpstudi
 TAG=v0.4.0  # 以 Releases 页面上需要安装的版本为准
 VERSION="${TAG#v}"
 ARCH=amd64  # arm64 机器用 ARCH=arm64
-curl -LO "https://github.com/turlamai-labs/gptp-studio/releases/download/$TAG/gptp-studio-$VERSION-linux-$ARCH.flatpak"
+curl -LO "https://dl.jrtx.site/turlamai-labs/gptp-studio/releases/download/$TAG/gptp-studio-$VERSION-linux-$ARCH.flatpak"
 flatpak install -y "gptp-studio-$VERSION-linux-$ARCH.flatpak"
 flatpak run site.jrtx.gptpstudio --doctor
 ```
@@ -168,7 +168,7 @@ racket cli/main.rkt operations               # agent 操作表
 ### 更新检查
 
 Linux 更新渠道使用 Ed25519 签名的发布资产清单（`update-manifest.json`，
-经 `releases/latest/download` 别名获取）。启动后可能执行静默检查
+经 dl.jrtx.site 的 `releases/latest/download` 别名获取，失败时回退到 GitHub）。启动后可能执行静默检查
 （最长每四小时一次）；手动**检查更新**可以绕过该节流。网络失败或签名错误
 不得触发未验证的安装。发现新版本后，下载与应用都需要用户同意；
 **不会在后台自动安装更新**。发布资产化迁移（<= 0.4.0）之前的安装读的是

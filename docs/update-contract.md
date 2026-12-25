@@ -74,9 +74,12 @@ shapes only). There is no Windows/macOS channel.
 
 - Location: every release attaches the freshly signed manifest as
   `update-manifest.json`; clients fetch it through the
-  `releases/latest/download` alias
-  (`https://github.com/turlamai-labs/gptp-studio/releases/latest/download/update-manifest.json`),
-  which resolves to the newest release's copy. The Release workflow signs
+  `releases/latest/download` alias on the download edge
+  (`https://dl.jrtx.site/turlamai-labs/gptp-studio/releases/latest/download/update-manifest.json`,
+  a Cloudflare Worker in front of the GitHub release) and fall back to
+  `https://github.com/turlamai-labs/gptp-studio/releases/latest/download/update-manifest.json`
+  when the edge is unreachable. Either way the alias resolves to the newest
+  release's copy. The Release workflow signs
   it **before** the assets are attached — a missing or self-verifying-failed
   feed fails the release with no assets published.
 - Migration history: releases through 0.4.0 fetched an `update-stable.json`

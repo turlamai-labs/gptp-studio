@@ -20,6 +20,19 @@
 2. 选择网卡或开启抓包前，阅读真实引擎配置与硬件资格说明。
 3. 随结果保存接口、驱动、时钟源、工具版本和抓包设置，便于其他工程师复现。
 
+## 命令行（无桌面窗口）
+
+在源码目录中，同一套引擎也可以通过 `racket cli/main.rkt` 一次性调用。每条命令输出一个按键排序的 JSON 对象，先看 `ok`。退出码：0 成功 · 1 失败 · 2 用法错误 · 3 本机不支持。
+
+```bash
+racket cli/main.rkt capture --interface eth0 --seconds 10 --output gptp.pcap  # 把 PTP 帧抓到 pcap 文件（需要 libpcap 和接口权限）
+racket cli/main.rkt parse gptp.pcap          # 帧数、各类消息计数、域、时间戳精度
+racket cli/main.rkt report gptp.pcap         # 仅基于抓包文件的工程报告 JSON
+racket cli/main.rkt operations               # agent 操作表
+```
+
+输出中不包含以太网 MAC 地址；与桌面工程报告一致，保留时钟标识。完整操作表见 [Agent 操作表](AGENT-OPERATIONS.md)。
+
 ## 数据、备份与恢复
 
 抓包原件、会话输入与导出结果应独立于程序文件保存。复制活动文件前先停止抓包。抓包和诊断可能泄露 MAC/IP、网络拓扑及设备标识；公开报告使用合成样本。

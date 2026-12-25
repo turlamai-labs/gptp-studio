@@ -65,7 +65,7 @@ tag, versioned filename and the matching checksum from that release.
 ```bash
 TAG=v0.4.0  # replace with the version shown on the Releases page
 VERSION="${TAG#v}"
-curl -LO "https://github.com/turlamai-labs/gptp-studio/releases/download/$TAG/gptp-studio-$VERSION-linux-amd64.deb"
+curl -LO "https://dl.jrtx.site/turlamai-labs/gptp-studio/releases/download/$TAG/gptp-studio-$VERSION-linux-amd64.deb"
 sudo apt install "./gptp-studio-$VERSION-linux-amd64.deb"
 /opt/gptp-studio/gptp-studio --doctor
 /opt/gptp-studio/gptp-studio
@@ -81,7 +81,7 @@ The Debian package declares the Linux runtime dependencies and installs the desk
 ```bash
 TAG=v0.4.0  # replace with the version shown on the Releases page
 VERSION="${TAG#v}"
-curl -LO "https://github.com/turlamai-labs/gptp-studio/releases/download/$TAG/gptp-studio-$VERSION-linux-x64.tar.gz"
+curl -LO "https://dl.jrtx.site/turlamai-labs/gptp-studio/releases/download/$TAG/gptp-studio-$VERSION-linux-x64.tar.gz"
 tar -xzf "gptp-studio-$VERSION-linux-x64.tar.gz"
 cd gptp-studio-distributed
 ./gptp-studio --doctor
@@ -109,7 +109,7 @@ works before any GUI session:
 ```bash
 TAG=v0.4.0  # replace with the version shown on the Releases page
 VERSION="${TAG#v}"
-curl -LO "https://github.com/turlamai-labs/gptp-studio/releases/download/$TAG/gptp-studio-$VERSION-linux-x86_64.AppImage"
+curl -LO "https://dl.jrtx.site/turlamai-labs/gptp-studio/releases/download/$TAG/gptp-studio-$VERSION-linux-x86_64.AppImage"
 chmod +x "gptp-studio-$VERSION-linux-x86_64.AppImage"
 "./gptp-studio-$VERSION-linux-x86_64.AppImage" --doctor
 "./gptp-studio-$VERSION-linux-x86_64.AppImage"
@@ -125,7 +125,7 @@ runtime from your Flatpak remote):
 TAG=v0.4.0  # replace with the version shown on the Releases page
 VERSION="${TAG#v}"
 ARCH=amd64  # arm64 machines: ARCH=arm64
-curl -LO "https://github.com/turlamai-labs/gptp-studio/releases/download/$TAG/gptp-studio-$VERSION-linux-$ARCH.flatpak"
+curl -LO "https://dl.jrtx.site/turlamai-labs/gptp-studio/releases/download/$TAG/gptp-studio-$VERSION-linux-$ARCH.flatpak"
 flatpak install -y "gptp-studio-$VERSION-linux-$ARCH.flatpak"
 flatpak run site.jrtx.gptpstudio --doctor
 ```
@@ -175,7 +175,8 @@ Ethernet MAC addresses never appear in the output; clock identities are kept, as
 
 The Linux update channel uses an Ed25519-signed manifest attached to every
 release (`update-manifest.json`, fetched through the
-`releases/latest/download` alias). A silent check may run
+`releases/latest/download` alias on dl.jrtx.site, with GitHub as the
+fallback). A silent check may run
 after launch (throttled to at most once per four hours); the manual
 **Check for Updates** command bypasses that throttle. Invalid signatures
 or network errors must not cause an unverified install. A newer version

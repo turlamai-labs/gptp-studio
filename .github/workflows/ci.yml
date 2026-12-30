@@ -11,6 +11,9 @@ on:
 # GitHub-hosted runners are backlogged. Only superseded runs of the same PR
 # may be cancelled; unique run IDs prevent queued main runs from replacing
 # each other before they start.
+permissions:
+  contents: read
+
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}

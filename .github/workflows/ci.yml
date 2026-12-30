@@ -116,3 +116,5 @@ jobs:
         run: |
           raco rivet generate
           test -s linux/GeneratedBackend.hpp
+      - name: Rivet release gate
+        run: raco rivet doctor --release

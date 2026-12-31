@@ -5,7 +5,6 @@ on:
     paths-ignore: ["README.md", "README.zh-CN.md", "site/family.css", "site/family.js", "site/site-kit.version"]
     branches: [main, rivet-migration]
   pull_request:
-    paths-ignore: ["README.md", "README.zh-CN.md", "site/family.css", "site/family.js", "site/site-kit.version"]
 
 # Preserve every main CI gate even when several commits arrive while
 # GitHub-hosted runners are backlogged. Only superseded runs of the same PR

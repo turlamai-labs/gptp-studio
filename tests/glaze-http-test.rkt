@@ -2,7 +2,7 @@
 ;; Exercise the actual Glaze routes using only the simulator.
 (require rackunit json net/http-client racket/file racket/port racket/string
          glaze/server (only-in glaze/events make-event-bus) "../host/main.rkt"
-         "../app/monitor-domain.rkt" "../app/state.rkt" (only-in "../app/bus.rkt" bus-subscribe!)
+         "../app/monitor-domain.rkt" "../app/state.rkt" (only-in "../racket/engine/bus.rkt" bus-subscribe!)
          "../racket/data/series.rkt")
 (module+ test
   (define root (make-temporary-file "gptp-http-~a" 'directory))

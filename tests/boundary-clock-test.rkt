@@ -11,7 +11,7 @@
          racket/file
          racket/list
          racket/string
-         "../app/bus.rkt"
+         "../racket/engine/bus.rkt"
          "../racket/engine/config.rkt"
          "../racket/engine/qualification.rkt"
          "../racket/engine/runtime-config.rkt"

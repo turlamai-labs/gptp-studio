@@ -3,7 +3,7 @@
 (require rackunit
          racket/file
          json
-         "../app/bus.rkt"
+         "../racket/engine/bus.rkt"
          "../racket/engine/config.rkt"
          "../racket/engine/supervisor.rkt"
          "../racket/data/logstore.rkt"

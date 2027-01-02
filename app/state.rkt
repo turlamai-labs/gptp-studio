@@ -6,7 +6,7 @@
 (require json
          racket/file
          racket/path
-         (prefix-in bus: "bus.rkt")
+         (prefix-in bus: "../racket/engine/bus.rkt")
          "../racket/data/series.rkt"
          "../racket/data/logstore.rkt"
          "../racket/data/preset.rkt"

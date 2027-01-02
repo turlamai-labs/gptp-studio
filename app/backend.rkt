@@ -27,7 +27,7 @@
          rivet/chart
          "state.rkt"
          "monitor-domain.rkt"
-         "bus.rkt"
+         "../racket/engine/bus.rkt"
          "i18n.rkt"
          "gate.rkt"
          "../racket/engine/config.rkt"

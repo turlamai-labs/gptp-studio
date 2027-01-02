@@ -2,7 +2,7 @@
 (require rackunit json
          "../app/monitor-domain.rkt"
          "../app/state.rkt"
-         "../app/bus.rkt"
+         "../racket/engine/bus.rkt"
          "../racket/data/series.rkt")
 
 (module+ test
